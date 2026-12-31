@@ -2,7 +2,7 @@
 
 module CollectionSpace
   ApiVersion = Struct.new(:status, :message, :major, :minor, :patch,
-    :build, keyword_init: true) do
+    :build) do
     def success? = status == :success
 
     def failure? = !success?

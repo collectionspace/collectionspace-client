@@ -7,8 +7,7 @@ require "uri"
 module CollectionSpace
   # CollectionSpace request
   class UiVersion
-    Data = Struct.new(:status, :message, :profile, :version,
-      keyword_init: true) do
+    Data = Struct.new(:status, :message, :profile, :version) do
       def success? = status == :success
 
       def failure? = !success?
@@ -129,7 +128,7 @@ module CollectionSpace
         .captures
         .first
     rescue
-      Value.new(status: :failure, message: "Cannot extract version from #{src}")
+      Data.new(status: :failure, message: "Cannot extract version from #{src}")
     end
 
     def get_specific_delivered_version(src)
