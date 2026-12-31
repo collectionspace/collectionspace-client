@@ -26,7 +26,8 @@ module CollectionSpace
 
     def parse
       scanner = StringScanner.new(@refname)
-      scanner.skip("urn:cspace:")
+      raise ArgumentError, "refname must start with urn:cspace:" unless scanner.skip("urn:cspace:")
+
       @domain = to_next_colon(scanner)
       @type = to_next_colon(scanner)
 
