@@ -95,5 +95,20 @@ describe CollectionSpace::UiVersion do
         end
       end
     end
+
+    context "with unversioned cspace-ui script source" do
+      let(:uri) { "https://unversioned.example.org/cspace-services" }
+      it "returns failure value" do
+        stub_request(:get, "https://unversioned.example.org/").to_return(
+          body: '<script src="/cspace-ui/cspaceUI.min.js"></script>'
+        )
+
+        expect(result.failure?).to be true
+        expect(result.message).to eq(
+          "Cannot extract version from /cspace-ui/cspaceUI.min.js"
+        )
+        expect(result.joined).to be_nil
+      end
+    end
   end
 end

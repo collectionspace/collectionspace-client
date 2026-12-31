@@ -66,7 +66,7 @@ module CollectionSpace
     end
 
     def version
-      Struct.new(:api, :client, :ui, keyword_init: true)
+      Struct.new(:api, :client, :ui)
         .new(
           api: get_api_version,
           client: VERSION,
