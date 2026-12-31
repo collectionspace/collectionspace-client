@@ -18,6 +18,22 @@ describe CollectionSpace::RefName do
   end
 
   describe ".parse" do
+    context "with a different prefix" do
+      let(:refname) { "url:example.org:vocabularies:name(colors):item:name(red)'Red'" }
+
+      it "rejects the value before building a hash" do
+        expect { result_as_hash }.to raise_error(CollectionSpace::ArgumentError, /urn:cspace:/)
+      end
+    end
+
+    context "with a plain string" do
+      let(:refname) { "Red" }
+
+      it "raises a clear error when an object is requested" do
+        expect { result }.to raise_error(CollectionSpace::ArgumentError, /urn:cspace:/)
+      end
+    end
+
     context "with :refname_obj passed in as return_class" do
       it "returns a parsed RefName object" do
         expect(result).to be_a(CollectionSpace::RefName)
